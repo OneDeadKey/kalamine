@@ -31,6 +31,8 @@ geometry    = """
 PLATFORM_HEADER = """
 # short Windows filename: no spaces, no special chars
 platform.windows.name8 = "custom"
+# short Unix label: 2 or 3 characters
+platform.unix.short_description = "us"
 """
 
 TOML_FOOTER = """

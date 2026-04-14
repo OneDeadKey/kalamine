@@ -56,6 +56,7 @@ def load_layout(layout_path: Path) -> Dict:
             "name": name,
             "version": "0.0.1",
             "platform": {
+                "unix": {"short_description": ""},
                 "windows": {"name8": name[0:8]},
             },
         }
