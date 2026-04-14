@@ -371,9 +371,6 @@ def c_dk_index(layout: "KeyboardLayout") -> List[str]:
 def klc(layout: "KeyboardLayout") -> str:
     """Windows driver (warning: requires CR/LF + UTF16LE encoding)"""
 
-    if len(layout.meta["name8"]) > 8:
-        raise ValueError("`name8` max length is 8 charaters")
-
     # check `version` format
     # it must be `a.b.c[.d]`
     version = re.compile(r"^\d+\.\d+\.\d+(\.\d+)?$")

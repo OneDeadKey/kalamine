@@ -1,11 +1,13 @@
 name = "qwerty-intl"
-name8 = "q-intl"
 locale = "us"
 variant = "intl"
 description = "QWERTY layout, international variant"
 url = "https://OneDeadKey.github.com/kalamine/"
 version = "1.0.0"
 geometry = "ISO"
+
+# short Windows filename: no spaces, no special chars
+platform.windows.name8 = "q-intl"
 
 base = '''
 ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓

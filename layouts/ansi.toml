@@ -1,11 +1,12 @@
 name = "qwerty-ansi"
-name8 = "q-ansi"
 locale = "us"
 variant = "ansi"
 description = "standard QWERTY-US layout"
 url = "https://OneDeadKey.github.com/kalamine/"
 version = "1.0.0"
 geometry = "ANSI"
+
+platform.windows.name8 = "q-ansi"
 
 base = '''
 ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓

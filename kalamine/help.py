@@ -20,7 +20,6 @@ ASCII-art layer templates:
 
 TOML_HEADER = """# kalamine keyboard layout descriptor
 name        = "qwerty-custom"  # full layout name, displayed in the keyboard settings
-name8       = "custom"         # short Windows filename: no spaces, no special chars
 locale      = "us"             # locale/language id
 variant     = "custom"         # layout variant id
 author      = "nobody"         # author name
@@ -28,6 +27,11 @@ description = "custom QWERTY layout"
 url         = "https://OneDeadKey.github.com/kalamine"
 version     = "0.0.1"
 geometry    = """
+
+PLATFORM_HEADER = """
+# short Windows filename: no spaces, no special chars
+platform.windows.name8 = "custom"
+"""
 
 TOML_FOOTER = """
 [spacebar]
