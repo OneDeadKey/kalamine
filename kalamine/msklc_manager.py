@@ -42,7 +42,7 @@ class MsklcManager:
         cur = os.getcwd()
         os.chdir(self._working_dir)
         ret = subprocess.run(
-            [kbdutool, "-u", "-s", f"{self._layout.meta['name8']}.klc"],
+            [kbdutool, "-u", "-s", f"{self._layout.meta["platform"]["windows"]['name8']}.klc"],
             capture_output=not self._verbose,
         )
         os.chdir(cur)
@@ -54,7 +54,7 @@ class MsklcManager:
         # check if the DLL is present
         sys32 = Path(os.environ["WINDIR"]) / Path("System32")
         sysWow = Path(os.environ["WINDIR"]) / Path("SysWOW64")
-        dll_name = f"{self._layout.meta['name8']}.dll"
+        dll_name = f'{self._layout.meta["platform"]["windows"]["name8"]}.dll'
         dll_exists = (sys32 / dll_name).exists() or (sysWow / Path(dll_name)).exists()
 
         if dll_exists:
@@ -104,7 +104,7 @@ class MsklcManager:
                 and (installer / Path("wow64")).exists()
             )
 
-        name8 = self._layout.meta["name8"]
+        name8 = self._layout.meta["platform"]["windows"]["name8"]
         installer_dir = self._working_dir / Path(name8)
         if installer_exists(installer_dir):
             self._progress.next(4)
@@ -162,7 +162,7 @@ class MsklcManager:
 
     def build_msklc_dll(self) -> bool:
         self._progress.next()
-        name8 = self._layout.meta["name8"]
+        name8 = self._layout.meta["platform"]["windows"]["name8"]
         prev = os.getcwd()
         os.chdir(self._working_dir)
         INST_DIR = self._working_dir / Path(name8)
@@ -249,8 +249,8 @@ class MsklcManager:
             print(f"Unsupported architecture: {arch}")
             self._progress.finish()
             return False
-        os.chdir(self._layout.meta["name8"])
-        msi = f"{self._layout.meta['name8']}_{arch}.msi"
+        os.chdir(self._layout.meta["platform"]["windows"]["name8"])
+        msi = f'{self._layout.meta["platform"]["windows"]["name8"]}_{arch}.msi'
         if not Path(msi).exists():
             print(f"`{msi}` not found")
             self._progress.finish()

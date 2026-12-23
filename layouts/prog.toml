@@ -7,6 +7,9 @@ url = "https://OneDeadKey.github.com/kalamine/"
 version = "0.6.0"
 geometry = "ANSI"
 
+platform.windows.name8 = "q-p"
+platform.unix.short_description = "q-p"
+
 full = '''
 ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓
 │ ~*~ │ !   │ @   │ #   │ $   │ %   │ ^   │ &   │ *   │ (   │ )   │ _   │ +   ┃          ┃

@@ -36,8 +36,7 @@ def load_layout(layout_path: Path) -> Dict:
 
     try:
         cfg = load_descriptor(layout_path)
-        if "name" not in cfg:
-            cfg["name"] = layout_path.stem
+
         if "extends" in cfg:
             parent_path = layout_path.parent / cfg["extends"]
             ext = load_descriptor(parent_path)
@@ -46,13 +45,27 @@ def load_layout(layout_path: Path) -> Dict:
         if "version" in cfg:
             version_check = cfg["version"].split(".")
             if len(version_check) > 3:
-                raise Exception(
-                    f"Layout version number **must** follow `x.y.z` format\nCurrently got `version={cfg['version']}`"
+                raise ValueError(
+                    f"`version` **must** follow `x.y.z` format (current value: `{cfg['version']}`)"
                 )
             missing_digits = (3 - len(version_check)) * ["0"]
             cfg["version"] = ".".join(version_check + missing_digits)
-        else:
-            cfg["version"] = MetaDescr.version
+
+        name = layout_path.stem or cfg["name"] or ""
+        default_cfg = {
+            "name": name,
+            "version": "0.0.1",
+            "platform": {
+                "unix": {"short_description": ""},
+                "windows": {"name8": name[0:8]},
+            },
+        }
+        update_recursive(cfg, default_cfg)
+
+        if (len(name8 := cfg["platform"]["windows"]["name8"])) > 8:
+            raise ValueError(
+                f"`platform.windows.name8` must be at most 8 characters (current value: `{name8}`)"
+            )
 
         return cfg
 
@@ -62,40 +75,31 @@ def load_layout(layout_path: Path) -> Dict:
         sys.exit(1)
 
 
+def update_recursive(d1: dict, d2: dict):
+    for key in iter(d2.keys()):
+        if key not in d1:
+            d1[key] = d2[key]
+        elif isinstance(d1[key], dict):
+            update_recursive(d1[key], d2[key])
+
+
 ###
 # Constants
 #
-
-
-# fmt: off
-@dataclass
-class MetaDescr:
-    name:        str = "custom"
-    name8:       str = "custom"
-    variant:     str = "custom"
-    fileName:    str = "custom"
-    locale:      str = "us"
-    geometry:    str = "ISO"
-    description: str = ""
-    author:      str = "nobody"
-    license:     str = ""
-    version:     str = "0.0.1"
-
-
-@dataclass
-class SpacebarDescr:
-    shift:       str = " "
-    altgr:       str = " "
-    altgt_shift: str = " "
-    odk:         str = "'"
-    odk_shift:   str = "'"
-# fmt: on
 
 
 CONFIG = {
     "author": "nobody",
     "license": "WTFPL - Do What The Fuck You Want Public License",
     "geometry": "ISO",
+    "platform": {
+        "windows": {
+            "name8": "custom",
+        },
+        "unix": {
+            "short_description": "cus",
+        },
+    },
 }
 
 SPACEBAR = {
@@ -152,7 +156,6 @@ class KeyboardLayout:
         self.layers: Dict[Layer, Dict[str, str]] = {layer: {} for layer in Layer}
         self.dk_set: Set[str] = set()
         self.dead_keys: Dict[str, Dict[str, str]] = {}  # dictionary subset of DEAD_KEYS
-        # self.meta = Dict[str, str] = {} # default parameters, hardcoded
         self.meta = CONFIG.copy()  # default parameters, hardcoded
         self.has_altgr = False
         self.has_1dk = False
@@ -168,10 +171,8 @@ class KeyboardLayout:
                 and not isinstance(layout_data[k], dict)
             ):
                 self.meta[k] = layout_data[k]
-        self.meta["name8"] = (
-            layout_data["name8"] if "name8" in layout_data else self.meta["name"][0:8]
-        )
-        self.meta["fileName"] = self.meta["name8"].lower()
+        self.meta["platform"] = layout_data["platform"]
+        self.meta["fileName"] = layout_data["platform"]["windows"]["name8"].lower()
 
         # keyboard layers: self.layers & self.dead_keys
         rows = copy.deepcopy(GEOMETRY[self.meta["geometry"]].rows)
