@@ -8,14 +8,9 @@ Setup
 After checking out the repository, you can install kalamine and its development dependencies like this:
 
 ```bash
-python3 -m pip install --user .[dev]
-```
-
-Which is the equivalent of:
-
-```bash
-python3 -m pip install --user -e .
-python3 -m pip install --user build ruff pytest mypy types-PyYAML pre-commit
+python3 -m pip install --user --upgrade -e .[dev]
+# or, alternatively:
+uv pip install --upgrade -e .[dev]
 ```
 
 There’s also a Makefile recipe for that:
